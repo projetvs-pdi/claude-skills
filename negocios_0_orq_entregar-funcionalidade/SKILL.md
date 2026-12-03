@@ -18,7 +18,7 @@ Uma funcionalidade passa por quatro etapas, sempre nesta ordem. Cada etapa preen
 
 1. **Discussão não é autorização.** Durante o desenho, não mudar código. Implementar só depois de um "pode implementar" explícito do usuário.
 2. **Ficha no projeto, não na conversa.** Criar ou atualizar a ficha em `docs/` (ou onde o projeto guarda documentação) antes de codar. A conversa se perde; o arquivo fica.
-3. **Gate de fase.** A fase seguinte só começa com a anterior: documentada, com testes passando e validada no navegador. Se o usuário pedir pausa, registrar o ponto de parada na ficha.
+3. **Gate de fase.** A fase seguinte só começa com a anterior documentada, com os testes das rotinas relacionadas ou afetadas pela mudança passando e validada no navegador. A suíte completa de back e front roda somente na última fase, antes de publicar. Se o usuário pedir pausa, registrar o ponto de parada na ficha.
 4. **Back é a fonte da verdade.** Toda regra existe no back; a tela só orienta. Mudou a regra (ex.: campo deixou de ser obrigatório)? Muda back, tela, testes dos dois lados e documentação juntos.
 5. **Mostrar cedo.** Capturar telas assim que a primeira versão roda e mostrar ao usuário — a maior parte dos ajustes de interface surge ao ver.
 6. **Pedido com imagem descreve um caso, não o problema inteiro.** Procurar os outros lugares onde o mesmo problema acontece (ex.: corrigiu na consulta bloqueada, conferir também na edição).
@@ -75,7 +75,8 @@ Antes de declarar a fase concluída:
 - [ ] **Design system:** lista de verificação de `aplicar-design-system` (sem valor solto, estados, contraste, teclado, sem rolagem lateral).
 - [ ] **Navegador:** fluxo real em celular (~375 px) e desktop (~1366 px), com usuários de cada perfil, dados marcados e limpos ao final.
 - [ ] **Capturas:** conferir imagens das telas principais — mensagem errada, informação repetida e texto cortado aparecem aqui, não nas asserções.
-- [ ] **Suítes completas** de back e front rodadas, não só as novas. Falha sob carga: rodar de novo antes de concluir e distinguir de regressão.
+- [ ] **Testes da fase:** os testes novos, os dos arquivos alterados e os das rotinas que usam o que mudou (ex.: agenda, pacote, faturamento). A ficha registra o que rodou.
+- [ ] **Suítes completas** de back e front: somente na última fase, antes de publicar; fase publicada sozinha conta como última. Falha corrigida antes da publicação. Falha sob carga: rodar de novo antes de concluir e distinguir de regressão.
 - [ ] **Documentação** da regra, da API e da tela atualizada; fase marcada como concluída no plano.
 - [ ] **Relato honesto:** o que passou, o que não foi verificado e o que ficou pendente.
 
